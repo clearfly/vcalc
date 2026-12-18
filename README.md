@@ -10,7 +10,7 @@ Changing an input updates the page URL, so you can copy it to share the results.
 | Parameter | Values | Default |
 |---|---|---|
 | `wan` | `eth`, `t1ppp`, `adsl` | `eth` |
-| `codec` | `g711u`, `g729` | `g711u` |
+| `codec` | `g711u`, `g722`, `g729` | `g711u` |
 | `calls` | 1 to 50, or 100 to 1000 in steps of 100 | `1` |
 
 Missing or invalid values use the default.

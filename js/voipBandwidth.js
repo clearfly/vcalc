@@ -1,4 +1,5 @@
 var g711Payload = 160;
+var g722Payload = 160; // 64 kbps, same size as G.711
 var g729Payload = 20;
 var ipOverhead = 20;
 var udpOverhead = 8;
@@ -8,13 +9,14 @@ var ethVlanTag = 4;
 var ethPreambleAndGap = 20; // 8 byte preamble + 12 byte interframe gap
 var pppOverhead = 7;
 var atmOverheadG711 = 65;
+var atmOverheadG722 = 65;
 var atmOverheadG729 = 46;
 var pps = 50;
 var signalingPercent = 5;
 var commonHeaders = [ "col_ip", "col_udp", "col_rtp" ];
 var ethHeaders = [ "col_eth", "col_eth_crc" ];
 var pppHeaders = [ "col_ppp", "col_ppp_fcs" ];
-var g711Header = "col_codec_g711u";
+var g711Header = "col_codec_g711u"; // also used for G.722
 var g729Header = "col_codec_g729";
 
 function populateCcsSelector() {
@@ -142,7 +144,8 @@ function updateEthNote(wan, packetSize, ccs) {
 
 function updateHeaders(wan,codec) {
 	hideHeaders();
-	if (wan == "adsl" && codec == "g711u") {
+	updatePayloadLabels(codec);
+	if (wan == "adsl" && (codec == "g711u" || codec == "g722")) {
 		document.getElementById('adsl_g711u').style.display = "table";
 	}
 	else if (wan == "adsl" && codec == "g729"){
@@ -156,7 +159,7 @@ function updateHeaders(wan,codec) {
 		else if (wan == "t1ppp") {
 			visibleHeaders = visibleHeaders.concat(pppHeaders);
 		}
-		if (codec == "g711u") {
+		if (codec == "g711u" || codec == "g722") {
 			visibleHeaders.push(g711Header);
 		}
 		else if (codec == "g729") {
@@ -166,6 +169,14 @@ function updateHeaders(wan,codec) {
 			document.getElementById(visibleHeaders[i]).style.display = "table-cell";
 		}
 	}
+}
+
+// G.711 and G.722 have the same packet layout, so they share the same cells
+function updatePayloadLabels(codec) {
+	var label = (codec == "g722") ? "G.722 Payload" : "G.711u Payload";
+	document.querySelectorAll('.payload-160').forEach(function (element) {
+		element.textContent = label;
+	});
 }
 
 function hideHeaders() {
@@ -187,6 +198,9 @@ function calculatePayload(codec) {
 	if (codec == "g711u") {
 		return g711Payload;
 	}
+	else if (codec == "g722") {
+		return g722Payload;
+	}
 	else if (codec == "g729") {
 		return g729Payload;
 	}
@@ -205,6 +219,9 @@ function calculateWan(wan,codec) {
 	else if (wan == "adsl") {
 		if (codec == "g711u") {
 			return atmOverheadG711;
+		}
+		else if (codec == "g722") {
+			return atmOverheadG722;
 		}
 		else if (codec == "g729") {
 			return atmOverheadG729;
