@@ -183,45 +183,6 @@
                 <sup><span style="color: red;">&#8225;</span></sup> Signaling overhead is commonly estimated at 5% of
                 the media bandwidth.
             </p>
-            <div id="ethNote" style="display: none;">
-                <p class="fw-bold mb-1">Additional Ethernet Overhead</p>
-                <p>
-                    The results above count the Ethernet header and CRC only. The preamble and interframe gap also use
-                    up physical port capacity, so include them when working out how many calls a port can carry. Rate
-                    limits and interface counters often leave them out. Include the VLAN tag if the link is tagged.
-                </p>
-                <table class="table table-bordered table-sm">
-                    <thead>
-                        <tr>
-                            <th scope="col">Total Bitrate, including signaling</th>
-                            <th scope="col">Per Call</th>
-                            <th scope="col">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>As calculated above</td>
-                            <td><code id="ethCallBase"></code></td>
-                            <td><code id="ethTotalBase"></code></td>
-                        </tr>
-                        <tr>
-                            <td>With VLAN tag (+4 bytes)</td>
-                            <td><code id="ethCallVlan"></code></td>
-                            <td><code id="ethTotalVlan"></code></td>
-                        </tr>
-                        <tr>
-                            <td>With preamble and interframe gap (+20 bytes)</td>
-                            <td><code id="ethCallWire"></code></td>
-                            <td><code id="ethTotalWire"></code></td>
-                        </tr>
-                        <tr>
-                            <td>With both (+24 bytes)</td>
-                            <td><code id="ethCallBoth"></code></td>
-                            <td><code id="ethTotalBoth"></code></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
         </div>
         <div class="row" style="margin-bottom: 20px;">
             <fieldset>
@@ -294,6 +255,47 @@
                 </table>
                 </div>
             </fieldset>
+        </div>
+        <div class="row text-start">
+            <div id="ethNote" style="display: none;">
+                <p class="fw-bold mb-1">Additional Ethernet Overhead</p>
+                <p>
+                    The results above count the Ethernet header and CRC only. The preamble and interframe gap also use
+                    up physical port capacity, so include them when working out how many calls a port can carry. Rate
+                    limits and interface counters often leave them out. Include the VLAN tag if the link is tagged.
+                </p>
+                <table class="table table-bordered table-sm">
+                    <thead>
+                        <tr>
+                            <th scope="col">Total Bitrate, including signaling</th>
+                            <th scope="col">Per Call</th>
+                            <th scope="col">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>As calculated above</td>
+                            <td><code id="ethCallBase"></code></td>
+                            <td><code id="ethTotalBase"></code></td>
+                        </tr>
+                        <tr>
+                            <td>With VLAN tag (+4 bytes)</td>
+                            <td><code id="ethCallVlan"></code></td>
+                            <td><code id="ethTotalVlan"></code></td>
+                        </tr>
+                        <tr>
+                            <td>With preamble and interframe gap (+20 bytes)</td>
+                            <td><code id="ethCallWire"></code></td>
+                            <td><code id="ethTotalWire"></code></td>
+                        </tr>
+                        <tr>
+                            <td>With both (+24 bytes)</td>
+                            <td><code id="ethCallBoth"></code></td>
+                            <td><code id="ethTotalBoth"></code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <div class="row">
             <div class="col-2"></div>
