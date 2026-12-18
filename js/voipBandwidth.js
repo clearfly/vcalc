@@ -32,6 +32,51 @@ function populateCcsSelector() {
 	}
 }
 
+// Set the inputs from the URL, e.g. ?wan=adsl&codec=g729&calls=20
+// Missing or invalid values use the defaults.
+function loadFromUrl() {
+	var params = new URLSearchParams(window.location.search);
+	var wanValid = selectRadio('wan', params.get('wan'));
+	var codecValid = selectRadio('codec', params.get('codec'));
+	var callsValid = selectCalls(params.get('calls'));
+	updateBwCalcs();
+	if (!wanValid || !codecValid || !callsValid) {
+		updateUrl();
+	}
+}
+
+// Returns false if a value was given but isn't one of the options
+function selectRadio(name, value) {
+	var radios = Array.from(document.querySelectorAll('input[type=radio][name=' + name + ']'));
+	var match = radios.find(function (radio) { return radio.value === value; });
+	var fallback = radios.find(function (radio) { return radio.defaultChecked; });
+	(match || fallback).checked = true;
+	return Boolean(match) || value === null;
+}
+
+function selectCalls(value) {
+	var select = document.getElementById('ccs');
+	var found = Array.from(select.options).some(function (option) {
+		return option.value === value;
+	});
+	select.value = found ? value : select.options[0].value;
+	return found || value === null;
+}
+
+// Put the current inputs in the URL so the results can be linked to
+function updateUrl() {
+	var url = new URL(window.location.href);
+	url.searchParams.set('wan', document.querySelector('input[type=radio][name=wan]:checked').value);
+	url.searchParams.set('codec', document.querySelector('input[type=radio][name=codec]:checked').value);
+	url.searchParams.set('calls', document.getElementById('ccs').value);
+	window.history.replaceState(null, '', url);
+}
+
+function inputChanged() {
+	updateBwCalcs();
+	updateUrl();
+}
+
 function updateBwCalcs() {
     var codec = document.querySelector('input[type=radio][name=codec]:checked').value;
     var wan = document.querySelector('input[type=radio][name=wan]:checked').value;
