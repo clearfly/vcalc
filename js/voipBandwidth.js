@@ -1,4 +1,4 @@
-var g711Payload = 160;
+var g711Payload = 160; // also G.722, which runs at 64 kbps too
 var g729Payload = 20;
 var ipOverhead = 20;
 var udpOverhead = 8;
@@ -142,6 +142,7 @@ function updateEthNote(wan, packetSize, ccs) {
 
 function updateHeaders(wan,codec) {
 	hideHeaders();
+	document.getElementById('g722Note').style.display = (codec == "g711u") ? "block" : "none";
 	if (wan == "adsl" && codec == "g711u") {
 		document.getElementById('adsl_g711u').style.display = "table";
 	}
