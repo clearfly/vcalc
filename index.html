@@ -83,17 +83,17 @@
                 <p class="fw-bold">WAN Type:</p>
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="wan" id="wanEth" value="eth" checked
-                        onchange="updateBwCalcs()" />
+                        onchange="inputChanged()" />
                     <label class="form-check-label" for="wanEth">Ethernet</label>
                 </div>
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="wan" id="wanPpp" value="t1ppp"
-                        onchange="updateBwCalcs()" />
+                        onchange="inputChanged()" />
                     <label class="form-check-label" for="wanPpp">PPP T1</label>
                 </div>
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="wan" id="wanAdsl" value="adsl"
-                        onchange="updateBwCalcs()" />
+                        onchange="inputChanged()" />
                     <label class="form-check-label" for="wanAdsl">ADSL (RFC 1483 Routed)</label>
                 </div>
             </div>
@@ -101,18 +101,18 @@
                 <p class="fw-bold">Codec:</p>
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="codec" id="codec711u" value="g711u" checked
-                        onchange="updateBwCalcs()" />
+                        onchange="inputChanged()" />
                     <label class="form-check-label" for="codec711u">G.711</label>
                 </div>
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="codec" id="codec729" value="g729"
-                        onchange="updateBwCalcs()" />
+                        onchange="inputChanged()" />
                     <label class="form-check-label" for="codec729">G.729</label>
                 </div>
             </div>
             <div class="col text-start">
                 <p class="fw-bold">Concurrent Calls:</p>
-                <select id="ccs" class="form-select" onchange="updateBwCalcs()">
+                <select id="ccs" class="form-select" onchange="inputChanged()">
                     <option value="1">1</option>
                 </select>
                 <script>populateCcsSelector();</script>
@@ -311,7 +311,7 @@
     </div>
 </body>
 <script>
-    document.addEventListener("DOMContentLoaded", updateBwCalcs);
+    document.addEventListener("DOMContentLoaded", loadFromUrl);
 </script>
 
 </html>
