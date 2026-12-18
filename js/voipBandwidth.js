@@ -4,6 +4,8 @@ var ipOverhead = 20;
 var udpOverhead = 8;
 var rtpOverhead = 12;
 var ethOverhead = 18;
+var ethVlanTag = 4;
+var ethPreambleAndGap = 20; // 8 byte preamble + 12 byte interframe gap
 var pppOverhead = 7;
 var atmOverheadG711 = 65;
 var atmOverheadG729 = 46;
@@ -70,7 +72,27 @@ function updateBwCalcs() {
 	document.getElementById('totalSignaling').innerHTML = (callSignaling * ccs).toFixed(2) + " kbps";
 	document.getElementById('totalTotal').innerHTML = (callSignaling * ccs + callMedia * ccs).toFixed(2) + " kbps";
 
+	updateEthNote(wan, packetSize, ccs);
 	updateHeaders(wan,codec);
+}
+
+// Total bitrate (media + signaling) with Ethernet overhead the main results leave out
+function updateEthNote(wan, packetSize, ccs) {
+	document.getElementById('ethNote').style.display = (wan == "eth") ? "block" : "none";
+	if (wan != "eth") {
+		return;
+	}
+	var extraBytes = {
+		Base: 0,
+		Vlan: ethVlanTag,
+		Wire: ethPreambleAndGap,
+		Both: ethVlanTag + ethPreambleAndGap
+	};
+	for (var row in extraBytes) {
+		var perCall = kbps(packetSize + extraBytes[row]) * (1 + signalingPercent / 100);
+		document.getElementById('ethCall' + row).innerHTML = perCall.toFixed(2) + " kbps";
+		document.getElementById('ethTotal' + row).innerHTML = (perCall * ccs).toFixed(2) + " kbps";
+	}
 }
 
 function updateHeaders(wan,codec) {
