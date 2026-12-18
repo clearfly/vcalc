@@ -36,12 +36,9 @@ function updateBwCalcs() {
 	var ccs = document.getElementById('ccs').value;
 	var intervalPayload = calculatePayload(codec);
 	var wanOverhead = calculateWan(wan,codec);
-	var ipOverhead = 20;
-	var udpOverhead = 8;
-	var rtpOverhead = 12;
 	var packetSize = intervalPayload + ipOverhead + udpOverhead + rtpOverhead + wanOverhead;
 	var callMedia = kbps(packetSize);
-	var callSignaling = callMedia * 0.05;
+	var callSignaling = callMedia * signalingPercent / 100;
 
 	// Per Interval
 	document.getElementById('intervalPayload').innerHTML = intervalPayload + " Bytes";
@@ -112,18 +109,6 @@ function hideHeaders() {
 	headers.push(g711Header);
 	for (i = 0; i < headers.length; i++) {
 		document.getElementById(headers[i]).style.display = "none";
-	}
-}
-
-function bandwidth(codec) {
-	if (codec == "g711u") {
-		return "64";
-	}
-	else if (codec == "g729") {
-		return "8";
-	}
-	else {
-		return null;
 	}
 }
 
