@@ -102,12 +102,7 @@
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="codec" id="codec711u" value="g711u" checked
                         onchange="inputChanged()" />
-                    <label class="form-check-label" for="codec711u">G.711</label>
-                </div>
-                <div class="form-check">
-                    <input type="radio" class="form-check-input" name="codec" id="codec722" value="g722"
-                        onchange="inputChanged()" />
-                    <label class="form-check-label" for="codec722">G.722</label>
+                    <label class="form-check-label" for="codec711u">G.711 / G.722</label>
                 </div>
                 <div class="form-check">
                     <input type="radio" class="form-check-input" name="codec" id="codec729" value="g729"
@@ -201,7 +196,7 @@
                         <td id="col_ip" style="display: none;"><b>IP Header</b><br /> <small>20 Bytes</small></td>
                         <td id="col_udp" style="display: none;"><b>UDP Header</b><br /> <small>8 Bytes</small></td>
                         <td id="col_rtp" style="display: none;"><b>RTP Header</b><br /> <small>12 Bytes</small></td>
-                        <td id="col_codec_g711u" style="display: none;"><b class="payload-160">G.711u Payload</b><br /> <small>160
+                        <td id="col_codec_g711u" style="display: none;"><b>G.711/G.722 Payload</b><br /> <small>160
                                 Bytes</small></td>
                         <td id="col_codec_g729" style="display: none;"><b>G.729 Payload</b><br /> <small>20
                                 Bytes</small></td>
@@ -218,19 +213,19 @@
                         <td><b>IP Header</b><br /> <small>20 Bytes</small></td>
                         <td><b>UDP Header</b><br /> <small>8 Bytes</small></td>
                         <td><b>RTP Header</b><br /> <small>12 Bytes</small></td>
-                        <td><b class="payload-160">G.711u Payload</b><br /> <small>8 Bytes</small></td>
+                        <td><b>G.711/<wbr>G.722 Payload</b><br /> <small>8 Bytes</small></td>
                         <td class="table-danger" style="border: none;">&nbsp;</td>
                         <td><b>ATM Header</b><br /> <small>5 Bytes</small></td>
-                        <td><b class="payload-160">G.711u Payload</b><br /> <small>48 Bytes</small></td>
+                        <td><b>G.711/<wbr>G.722 Payload</b><br /> <small>48 Bytes</small></td>
                         <td class="table-danger" style="border: none;">&nbsp;</td>
                         <td><b>ATM Header</b><br /> <small>5 Bytes</small></td>
-                        <td><b class="payload-160">G.711u Payload</b><br /> <small>48 Bytes</small></td>
+                        <td><b>G.711/<wbr>G.722 Payload</b><br /> <small>48 Bytes</small></td>
                         <td class="table-danger" style="border: none;">&nbsp;</td>
                         <td><b>ATM Header</b><br /> <small>5 Bytes</small></td>
-                        <td><b class="payload-160">G.711u Payload</b><br /> <small>48 Bytes</small></td>
+                        <td><b>G.711/<wbr>G.722 Payload</b><br /> <small>48 Bytes</small></td>
                         <td class="table-danger" style="border: none;">&nbsp;</td>
                         <td><b>ATM Header</b><br /> <small>5 Bytes</small></td>
-                        <td><b class="payload-160">G.711u Payload</b><br /> <small>8 Bytes</small></td>
+                        <td><b>G.711/<wbr>G.722 Payload</b><br /> <small>8 Bytes</small></td>
                         <td><b>ATM Padding</b><br /> <small>32 Bytes</small></td>
                         <td><b>ATM Trailer</b><br /> <small>8 Bytes</small></td>
                     </tr>
@@ -262,6 +257,10 @@
             </fieldset>
         </div>
         <div class="row text-start">
+            <p id="g722Note" style="display: none;">
+                <span class="fw-bold">Note: </span>G.711 and G.722 both run at 64 kbps, so they use the same bandwidth.
+                G.722 carries wideband (HD) audio.
+            </p>
             <div id="ethNote" style="display: none;">
                 <p class="fw-bold mb-1">Additional Ethernet Overhead</p>
                 <p>
